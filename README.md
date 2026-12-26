@@ -3,7 +3,7 @@
 내 컴퓨터에 있는 Claude · Codex · Gemini에게 일을 맡기고, 한 화면에서 이어 보는 개인 AI 작업 공간이에요.
 누구나 받아서 쓸 수 있어요. 가입이나 코드는 필요 없어요.
 
-**[최신 버전 받기](https://github.com/yangangit/orbit-releases/releases/latest)**
+**[다운로드 페이지](https://yangangit.github.io/orbit-releases/)** · [전체 버전](https://github.com/yangangit/orbit-releases/releases)
 
 ## 준비물
 
@@ -30,6 +30,23 @@ curl -fsSL https://raw.githubusercontent.com/yangangit/orbit-releases/main/insta
 2. ORBIT 폴더 안의 `설치하기.bat`을 더블클릭해요.
 3. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 눌러요.
 
+### Android 폰 (테스트 앱)
+
+폰 앱은 컴퓨터에서 실행 중인 ORBIT에 연결해 써요. 컴퓨터에 ORBIT을 먼저 설치해 주세요. Android 8 이상에서 쓸 수 있어요.
+
+**[Android 앱 받기](https://github.com/yangangit/orbit-releases/releases/latest/download/ORBIT-android.apk)** · 링크는 새 버전이 나와도 같아요.
+
+1. 폰에서 위 링크를 눌러 `ORBIT-android.apk`를 받아요.
+2. 받은 파일을 열어 설치해요. 앱 설치 권한을 물으면 지금 쓰는 브라우저만 허용하고, 설치한 뒤 다시 꺼 주세요.
+3. 컴퓨터 ORBIT의 **설정 → 원격 연결**에서 **QR 보기**를 눌러요.
+4. 폰 앱에서 **QR 찍기**를 눌러 그 QR을 찍어요.
+
+**설치할 때 경고가 뜰 수 있어요.** Google Play에 올리지 않은 테스트 앱이라 Google이 아직 모르는 앱으로 볼 수 있어요.
+
+- 앱 검사를 권하면 검사한 뒤 설치해 주세요.
+- 유해한 앱이라고 나오거나 설치가 차단되면 설치를 멈추고, 경고 화면을 캡처해 알려 주세요.
+- Play 프로텍트는 끄지 마세요. ORBIT 설치에 필요하지 않아요.
+
 ### AI에게 맡기기
 
 Claude Code · Codex 같은 AI에게 이 페이지 주소를 주고 **"이 주소 보고 ORBIT 설치해 줘"**라고 말해도 돼요.
@@ -49,6 +66,7 @@ Claude Code · Codex 같은 AI에게 이 페이지 주소를 주고 **"이 주�
 ## 업데이트
 
 새 버전이 나오면 ORBIT 맨 위에 **[지금 설치]**가 떠요. 대화와 설정은 그대로 남아요.
+폰 앱은 새 버전이 나오면 앱 안에 안내가 떠요. **[받기]**를 누르면 다운로드 페이지가 열려요. 지우지 않고 덮어 설치하면 돼요.
 
 ## 어떤 정보가 전해지나요
 
@@ -62,6 +80,7 @@ Claude Code · Codex 같은 AI에게 이 페이지 주소를 주고 **"이 주�
 
 - **Mac**: 터미널에서 `launchctl bootout gui/$(id -u)/com.local.orbit-workspace`를 실행한 뒤 `~/ORBIT`, `~/Applications/ORBIT.app`, `~/Library/LaunchAgents/com.local.orbit-workspace.plist`를 지워요.
 - **Windows**: ORBIT 폴더의 `제거하기.bat`을 더블클릭해요.
+- **Android**: 다른 앱처럼 ORBIT 앱을 삭제해요.
 
 `~/ORBIT`을 지우면 대화와 설정도 함께 지워져요.
 

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORBIT 다운로드</title>
+<meta name="description" content="여러 AI에게 맡긴 일을 한곳에서 보는 AI 작업 공간. Mac, Windows, Android.">
+<meta property="og:title" content="ORBIT 다운로드">
+<meta property="og:description" content="여러 AI에게 맡긴 일을 한곳에서 보는 AI 작업 공간. Mac, Windows, Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yangangit.github.io/orbit-releases/">
+<meta property="og:image" content="https://yangangit.github.io/orbit-releases/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts/wanted-sans.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --card: #f4f4f5; --inner: #ffffff; --line: #e4e4e7;
+  --text: #111113; --muted: #52525b; --dim: #63636b; --btn: #111113; --btn-fg: #ffffff; --btn-hover: #27272a; --focus: #2563eb;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1a1a; --card: #222222; --inner: #2c2c2c; --line: rgba(255,255,255,.1); --text: #ececec; --muted: #b4b4b4; --dim: #9a9a9a; --btn: #ececec; --btn-fg: #1f1f1f; --btn-hover: #d9d9d9; --focus: #60a5fa; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.55 "Wanted Sans Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+.hero { padding-block: 88px 72px; text-align: center; }
+.hero img { width: 88px; height: 88px; display: block; margin: 0 auto 28px; border-radius: 22%; }
+h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.02em; }
+.hero .sub { margin: 14px auto 0; max-width: 34em; color: var(--muted); font-size: 18px; text-wrap: balance; }
+.hero .act { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 80px; }
+.ver { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--btn); color: var(--btn-fg); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--btn-hover); }
+.btn.big { min-height: 52px; padding: 0 28px; font-size: 17px; }
+.btn.line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.line:hover { background: var(--inner); }
+.for { display: none; }
+[data-os="mac"] .for-mac, [data-os="win"] .for-win, [data-os="android"] .for-android, [data-os="ios"] .for-ios, html:not([data-os="mac"]):not([data-os="win"]):not([data-os="android"]):not([data-os="ios"]) .for-any { display: inline-flex; }
+[data-os="ios"] p.for-ios, [data-os="android"] p.for-android { display: block; color: var(--muted); text-wrap: balance; }
+[data-update="current"] .hero .act { display: none; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: var(--card); }
+.card header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.card h2 { font-size: 20px; }
+.card p { color: var(--muted); font-size: 15px; }
+.card .end { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.card .btn { width: 100%; }
+pre { padding: 12px; border-radius: 8px; background: var(--inner); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+.qr { display: flex; align-items: center; gap: 14px; }
+.qr svg { width: 88px; height: 88px; padding: 6px; border-radius: 8px; background: #fff; flex: none; }
+[data-os="android"] .qr, [data-os="ios"] .qr { display: none; }
+[data-os="android"] .c-android { display: none; } /* 맨 위 버튼과 같은 버튼이라 폰에서는 뺀다 */
+[data-os="android"] .guide { order: -1; }
+[data-update="new"] .grid, [data-update="new"] #v-hero, html[data-update] .act p.for-android { display: none; }
+[data-update="current"] .grid { margin-bottom: 72px; }
+main { display: flex; flex-direction: column; }
+.wrap { width: 100%; }
+[data-os="android"] .hero { order: -2; }
+[data-os="android"]:not([data-update="current"]) .grid { margin-bottom: 56px; }
+[data-os="android"] .guide { padding-top: 0; }
+.guide { padding-block: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.guide h2 { font-size: 24px; margin-bottom: 20px; }
+ol { padding: 0; list-style: none; counter-reset: n; display: grid; gap: 16px; }
+ol li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; }
+ol li::before { content: counter(n); color: var(--dim); font-variant-numeric: tabular-nums; }
+.guide ul { padding-left: 1.1em; display: grid; gap: 10px; }
+.guide .lead { margin-bottom: 14px; }
+.guide b { font-weight: 600; }
+[data-update="new"] .first-only { display: none; }
+[data-update="current"] .guide { display: none; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer span { margin-right: auto; }
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding-block: 56px 48px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 56px; }
+  .hero .btn { width: 100%; max-width: 360px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero wrap">
+    <img src="icon-192.png" width="88" height="88" alt="">
+    <h1 id="title">ORBIT 다운로드</h1>
+    <p class="sub" id="sub">여러 AI에게 맡긴 일을 한곳에서 보는 AI 작업 공간이에요. 컴퓨터에 설치하고 Android 폰에서 이어서 볼 수 있어요.</p>
+    <div class="act">
+      <button class="btn big for for-mac" type="button" data-copy="mac">Mac 설치 명령 복사</button>
+      <a class="btn big for for-win" data-win href="https://github.com/yangangit/orbit-releases/releases/latest">Windows용 받기</a>
+      <a class="btn big for for-android" href="https://github.com/yangangit/orbit-releases/releases/latest/download/ORBIT-android.apk">Android 앱 받기</a>
+      <p class="for for-android">Android 8 이상. 컴퓨터에 ORBIT이 먼저 있어야 해요.</p>
+      <a class="btn big for for-any" href="#downloads">설치 파일 선택</a>
+      <p class="for for-ios">iPhone 앱은 아직 없어요. 컴퓨터에서 이 페이지를 열어 주세요.</p>
+      <button class="btn big for for-ios" type="button" data-copy="url">링크 복사</button>
+      <p class="ver" id="v-hero"></p>
+    </div>
+  </section>
+
+  <section class="wrap grid" id="downloads">
+    <article class="card">
+      <header><h2>Mac</h2><span class="ver" id="v-mac"></span></header>
+      <p>Apple 실리콘(M1 이후), macOS 14 이상</p>
+      <p>터미널 앱에 아래 명령을 붙여 넣으면 설치돼요.</p>
+      <div class="end">
+        <pre id="mac-cmd">curl -fsSL https://raw.githubusercontent.com/yangangit/orbit-releases/main/install.sh | bash</pre>
+        <button class="btn" type="button" data-copy="mac">명령 복사</button>
+      </div>
+    </article>
+    <article class="card">
+      <header><h2>Windows</h2><span class="ver" id="v-win"></span></header>
+      <p>Windows 10 · 11 (64비트)</p>
+      <p>압축을 풀고 <b>설치하기.bat</b>을 더블클릭해요. ‘Windows의 PC 보호’ 창이 뜨면 추가 정보 → 실행을 눌러요.</p>
+      <div class="end"><a class="btn" data-win href="https://github.com/yangangit/orbit-releases/releases/latest">Windows용 받기</a></div>
+    </article>
+    <article class="card c-android">
+      <header><h2>Android 테스트 앱</h2><span class="ver" id="v-android"></span></header>
+      <p>Android 8 이상. 컴퓨터에 ORBIT이 먼저 있어야 해요.</p>
+      <div class="end">
+        <div class="qr"><svg role="img" aria-label="다운로드 페이지 QR" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M60,0l4,0 0,4 -4,0 0,-4z M72,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M88,0l4,0 0,4 -4,0 0,-4z M92,0l4,0 0,4 -4,0 0,-4z M104,0l4,0 0,4 -4,0 0,-4z M108,0l4,0 0,4 -4,0 0,-4z M112,0l4,0 0,4 -4,0 0,-4z M116,0l4,0 0,4 -4,0 0,-4z M120,0l4,0 0,4 -4,0 0,-4z M124,0l4,0 0,4 -4,0 0,-4z M128,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M44,4l4,0 0,4 -4,0 0,-4z M60,4l4,0 0,4 -4,0 0,-4z M68,4l4,0 0,4 -4,0 0,-4z M84,4l4,0 0,4 -4,0 0,-4z M88,4l4,0 0,4 -4,0 0,-4z M92,4l4,0 0,4 -4,0 0,-4z M96,4l4,0 0,4 -4,0 0,-4z M104,4l4,0 0,4 -4,0 0,-4z M128,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M44,8l4,0 0,4 -4,0 0,-4z M56,8l4,0 0,4 -4,0 0,-4z M60,8l4,0 0,4 -4,0 0,-4z M68,8l4,0 0,4 -4,0 0,-4z M80,8l4,0 0,4 -4,0 0,-4z M92,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M104,8l4,0 0,4 -4,0 0,-4z M112,8l4,0 0,4 -4,0 0,-4z M116,8l4,0 0,4 -4,0 0,-4z M120,8l4,0 0,4 -4,0 0,-4z M128,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M44,12l4,0 0,4 -4,0 0,-4z M48,12l4,0 0,4 -4,0 0,-4z M52,12l4,0 0,4 -4,0 0,-4z M68,12l4,0 0,4 -4,0 0,-4z M76,12l4,0 0,4 -4,0 0,-4z M84,12l4,0 0,4 -4,0 0,-4z M92,12l4,0 0,4 -4,0 0,-4z M104,12l4,0 0,4 -4,0 0,-4z M112,12l4,0 0,4 -4,0 0,-4z M116,12l4,0 0,4 -4,0 0,-4z M120,12l4,0 0,4 -4,0 0,-4z M128,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M40,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M48,16l4,0 0,4 -4,0 0,-4z M52,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M68,16l4,0 0,4 -4,0 0,-4z M76,16l4,0 0,4 -4,0 0,-4z M84,16l4,0 0,4 -4,0 0,-4z M88,16l4,0 0,4 -4,0 0,-4z M104,16l4,0 0,4 -4,0 0,-4z M112,16l4,0 0,4 -4,0 0,-4z M116,16l4,0 0,4 -4,0 0,-4z M120,16l4,0 0,4 -4,0 0,-4z M128,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M32,20l4,0 0,4 -4,0 0,-4z M48,20l4,0 0,4 -4,0 0,-4z M56,20l4,0 0,4 -4,0 0,-4z M80,20l4,0 0,4 -4,0 0,-4z M88,20l4,0 0,4 -4,0 0,-4z M92,20l4,0 0,4 -4,0 0,-4z M104,20l4,0 0,4 -4,0 0,-4z M128,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M104,24l4,0 0,4 -4,0 0,-4z M108,24l4,0 0,4 -4,0 0,-4z M112,24l4,0 0,4 -4,0 0,-4z M116,24l4,0 0,4 -4,0 0,-4z M120,24l4,0 0,4 -4,0 0,-4z M124,24l4,0 0,4 -4,0 0,-4z M128,24l4,0 0,4 -4,0 0,-4z M40,28l4,0 0,4 -4,0 0,-4z M48,28l4,0 0,4 -4,0 0,-4z M68,28l4,0 0,4 -4,0 0,-4z M76,28l4,0 0,4 -4,0 0,-4z M80,28l4,0 0,4 -4,0 0,-4z M84,28l4,0 0,4 -4,0 0,-4z M88,28l4,0 0,4 -4,0 0,-4z M96,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M12,32l4,0 0,4 -4,0 0,-4z M20,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M32,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M52,32l4,0 0,4 -4,0 0,-4z M56,32l4,0 0,4 -4,0 0,-4z M60,32l4,0 0,4 -4,0 0,-4z M64,32l4,0 0,4 -4,0 0,-4z M76,32l4,0 0,4 -4,0 0,-4z M80,32l4,0 0,4 -4,0 0,-4z M84,32l4,0 0,4 -4,0 0,-4z M96,32l4,0 0,4 -4,0 0,-4z M100,32l4,0 0,4 -4,0 0,-4z M108,32l4,0 0,4 -4,0 0,-4z M16,36l4,0 0,4 -4,0 0,-4z M36,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M48,36l4,0 0,4 -4,0 0,-4z M64,36l4,0 0,4 -4,0 0,-4z M72,36l4,0 0,4 -4,0 0,-4z M80,36l4,0 0,4 -4,0 0,-4z M96,36l4,0 0,4 -4,0 0,-4z M100,36l4,0 0,4 -4,0 0,-4z M104,36l4,0 0,4 -4,0 0,-4z M108,36l4,0 0,4 -4,0 0,-4z M124,36l4,0 0,4 -4,0 0,-4z M128,36l4,0 0,4 -4,0 0,-4z M0,40l4,0 0,4 -4,0 0,-4z M8,40l4,0 0,4 -4,0 0,-4z M16,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M36,40l4,0 0,4 -4,0 0,-4z M48,40l4,0 0,4 -4,0 0,-4z M64,40l4,0 0,4 -4,0 0,-4z M68,40l4,0 0,4 -4,0 0,-4z M76,40l4,0 0,4 -4,0 0,-4z M84,40l4,0 0,4 -4,0 0,-4z M88,40l4,0 0,4 -4,0 0,-4z M100,40l4,0 0,4 -4,0 0,-4z M104,40l4,0 0,4 -4,0 0,-4z M108,40l4,0 0,4 -4,0 0,-4z M112,40l4,0 0,4 -4,0 0,-4z M120,40l4,0 0,4 -4,0 0,-4z M124,40l4,0 0,4 -4,0 0,-4z M128,40l4,0 0,4 -4,0 0,-4z M4,44l4,0 0,4 -4,0 0,-4z M8,44l4,0 0,4 -4,0 0,-4z M28,44l4,0 0,4 -4,0 0,-4z M32,44l4,0 0,4 -4,0 0,-4z M36,44l4,0 0,4 -4,0 0,-4z M56,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M68,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M80,44l4,0 0,4 -4,0 0,-4z M92,44l4,0 0,4 -4,0 0,-4z M96,44l4,0 0,4 -4,0 0,-4z M104,44l4,0 0,4 -4,0 0,-4z M112,44l4,0 0,4 -4,0 0,-4z M116,44l4,0 0,4 -4,0 0,-4z M124,44l4,0 0,4 -4,0 0,-4z M128,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M4,48l4,0 0,4 -4,0 0,-4z M8,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M32,48l4,0 0,4 -4,0 0,-4z M40,48l4,0 0,4 -4,0 0,-4z M44,48l4,0 0,4 -4,0 0,-4z M48,48l4,0 0,4 -4,0 0,-4z M60,48l4,0 0,4 -4,0 0,-4z M76,48l4,0 0,4 -4,0 0,-4z M96,48l4,0 0,4 -4,0 0,-4z M100,48l4,0 0,4 -4,0 0,-4z M104,48l4,0 0,4 -4,0 0,-4z M116,48l4,0 0,4 -4,0 0,-4z M124,48l4,0 0,4 -4,0 0,-4z M128,48l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M8,52l4,0 0,4 -4,0 0,-4z M12,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M28,52l4,0 0,4 -4,0 0,-4z M32,52l4,0 0,4 -4,0 0,-4z M36,52l4,0 0,4 -4,0 0,-4z M44,52l4,0 0,4 -4,0 0,-4z M52,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M68,52l4,0 0,4 -4,0 0,-4z M84,52l4,0 0,4 -4,0 0,-4z M88,52l4,0 0,4 -4,0 0,-4z M92,52l4,0 0,4 -4,0 0,-4z M100,52l4,0 0,4 -4,0 0,-4z M104,52l4,0 0,4 -4,0 0,-4z M112,52l4,0 0,4 -4,0 0,-4z M120,52l4,0 0,4 -4,0 0,-4z M124,52l4,0 0,4 -4,0 0,-4z M128,52l4,0 0,4 -4,0 0,-4z M8,56l4,0 0,4 -4,0 0,-4z M20,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M32,56l4,0 0,4 -4,0 0,-4z M48,56l4,0 0,4 -4,0 0,-4z M52,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M68,56l4,0 0,4 -4,0 0,-4z M80,56l4,0 0,4 -4,0 0,-4z M84,56l4,0 0,4 -4,0 0,-4z M92,56l4,0 0,4 -4,0 0,-4z M100,56l4,0 0,4 -4,0 0,-4z M104,56l4,0 0,4 -4,0 0,-4z M108,56l4,0 0,4 -4,0 0,-4z M112,56l4,0 0,4 -4,0 0,-4z M120,56l4,0 0,4 -4,0 0,-4z M124,56l4,0 0,4 -4,0 0,-4z M8,60l4,0 0,4 -4,0 0,-4z M36,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M60,60l4,0 0,4 -4,0 0,-4z M68,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M84,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M104,60l4,0 0,4 -4,0 0,-4z M124,60l4,0 0,4 -4,0 0,-4z M4,64l4,0 0,4 -4,0 0,-4z M8,64l4,0 0,4 -4,0 0,-4z M16,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M28,64l4,0 0,4 -4,0 0,-4z M44,64l4,0 0,4 -4,0 0,-4z M52,64l4,0 0,4 -4,0 0,-4z M68,64l4,0 0,4 -4,0 0,-4z M76,64l4,0 0,4 -4,0 0,-4z M80,64l4,0 0,4 -4,0 0,-4z M84,64l4,0 0,4 -4,0 0,-4z M88,64l4,0 0,4 -4,0 0,-4z M92,64l4,0 0,4 -4,0 0,-4z M96,64l4,0 0,4 -4,0 0,-4z M104,64l4,0 0,4 -4,0 0,-4z M112,64l4,0 0,4 -4,0 0,-4z M116,64l4,0 0,4 -4,0 0,-4z M124,64l4,0 0,4 -4,0 0,-4z M0,68l4,0 0,4 -4,0 0,-4z M8,68l4,0 0,4 -4,0 0,-4z M12,68l4,0 0,4 -4,0 0,-4z M16,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M40,68l4,0 0,4 -4,0 0,-4z M48,68l4,0 0,4 -4,0 0,-4z M56,68l4,0 0,4 -4,0 0,-4z M84,68l4,0 0,4 -4,0 0,-4z M92,68l4,0 0,4 -4,0 0,-4z M96,68l4,0 0,4 -4,0 0,-4z M108,68l4,0 0,4 -4,0 0,-4z M116,68l4,0 0,4 -4,0 0,-4z M4,72l4,0 0,4 -4,0 0,-4z M8,72l4,0 0,4 -4,0 0,-4z M16,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M28,72l4,0 0,4 -4,0 0,-4z M32,72l4,0 0,4 -4,0 0,-4z M36,72l4,0 0,4 -4,0 0,-4z M44,72l4,0 0,4 -4,0 0,-4z M48,72l4,0 0,4 -4,0 0,-4z M52,72l4,0 0,4 -4,0 0,-4z M72,72l4,0 0,4 -4,0 0,-4z M88,72l4,0 0,4 -4,0 0,-4z M96,72l4,0 0,4 -4,0 0,-4z M104,72l4,0 0,4 -4,0 0,-4z M120,72l4,0 0,4 -4,0 0,-4z M124,72l4,0 0,4 -4,0 0,-4z M128,72l4,0 0,4 -4,0 0,-4z M4,76l4,0 0,4 -4,0 0,-4z M12,76l4,0 0,4 -4,0 0,-4z M16,76l4,0 0,4 -4,0 0,-4z M20,76l4,0 0,4 -4,0 0,-4z M32,76l4,0 0,4 -4,0 0,-4z M40,76l4,0 0,4 -4,0 0,-4z M52,76l4,0 0,4 -4,0 0,-4z M68,76l4,0 0,4 -4,0 0,-4z M72,76l4,0 0,4 -4,0 0,-4z M76,76l4,0 0,4 -4,0 0,-4z M80,76l4,0 0,4 -4,0 0,-4z M84,76l4,0 0,4 -4,0 0,-4z M96,76l4,0 0,4 -4,0 0,-4z M100,76l4,0 0,4 -4,0 0,-4z M104,76l4,0 0,4 -4,0 0,-4z M108,76l4,0 0,4 -4,0 0,-4z M124,76l4,0 0,4 -4,0 0,-4z M0,80l4,0 0,4 -4,0 0,-4z M4,80l4,0 0,4 -4,0 0,-4z M8,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M28,80l4,0 0,4 -4,0 0,-4z M32,80l4,0 0,4 -4,0 0,-4z M36,80l4,0 0,4 -4,0 0,-4z M40,80l4,0 0,4 -4,0 0,-4z M44,80l4,0 0,4 -4,0 0,-4z M48,80l4,0 0,4 -4,0 0,-4z M60,80l4,0 0,4 -4,0 0,-4z M64,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M72,80l4,0 0,4 -4,0 0,-4z M88,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M100,80l4,0 0,4 -4,0 0,-4z M128,80l4,0 0,4 -4,0 0,-4z M4,84l4,0 0,4 -4,0 0,-4z M12,84l4,0 0,4 -4,0 0,-4z M20,84l4,0 0,4 -4,0 0,-4z M40,84l4,0 0,4 -4,0 0,-4z M44,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M64,84l4,0 0,4 -4,0 0,-4z M68,84l4,0 0,4 -4,0 0,-4z M72,84l4,0 0,4 -4,0 0,-4z M76,84l4,0 0,4 -4,0 0,-4z M80,84l4,0 0,4 -4,0 0,-4z M88,84l4,0 0,4 -4,0 0,-4z M100,84l4,0 0,4 -4,0 0,-4z M104,84l4,0 0,4 -4,0 0,-4z M116,84l4,0 0,4 -4,0 0,-4z M124,84l4,0 0,4 -4,0 0,-4z M128,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M4,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M32,88l4,0 0,4 -4,0 0,-4z M36,88l4,0 0,4 -4,0 0,-4z M60,88l4,0 0,4 -4,0 0,-4z M68,88l4,0 0,4 -4,0 0,-4z M72,88l4,0 0,4 -4,0 0,-4z M80,88l4,0 0,4 -4,0 0,-4z M100,88l4,0 0,4 -4,0 0,-4z M128,88l4,0 0,4 -4,0 0,-4z M4,92l4,0 0,4 -4,0 0,-4z M12,92l4,0 0,4 -4,0 0,-4z M20,92l4,0 0,4 -4,0 0,-4z M28,92l4,0 0,4 -4,0 0,-4z M32,92l4,0 0,4 -4,0 0,-4z M36,92l4,0 0,4 -4,0 0,-4z M44,92l4,0 0,4 -4,0 0,-4z M56,92l4,0 0,4 -4,0 0,-4z M64,92l4,0 0,4 -4,0 0,-4z M84,92l4,0 0,4 -4,0 0,-4z M88,92l4,0 0,4 -4,0 0,-4z M92,92l4,0 0,4 -4,0 0,-4z M104,92l4,0 0,4 -4,0 0,-4z M112,92l4,0 0,4 -4,0 0,-4z M116,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M8,96l4,0 0,4 -4,0 0,-4z M20,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M40,96l4,0 0,4 -4,0 0,-4z M44,96l4,0 0,4 -4,0 0,-4z M60,96l4,0 0,4 -4,0 0,-4z M64,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M72,96l4,0 0,4 -4,0 0,-4z M76,96l4,0 0,4 -4,0 0,-4z M80,96l4,0 0,4 -4,0 0,-4z M84,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z M100,96l4,0 0,4 -4,0 0,-4z M104,96l4,0 0,4 -4,0 0,-4z M108,96l4,0 0,4 -4,0 0,-4z M112,96l4,0 0,4 -4,0 0,-4z M32,100l4,0 0,4 -4,0 0,-4z M36,100l4,0 0,4 -4,0 0,-4z M40,100l4,0 0,4 -4,0 0,-4z M48,100l4,0 0,4 -4,0 0,-4z M52,100l4,0 0,4 -4,0 0,-4z M56,100l4,0 0,4 -4,0 0,-4z M76,100l4,0 0,4 -4,0 0,-4z M80,100l4,0 0,4 -4,0 0,-4z M92,100l4,0 0,4 -4,0 0,-4z M96,100l4,0 0,4 -4,0 0,-4z M112,100l4,0 0,4 -4,0 0,-4z M116,100l4,0 0,4 -4,0 0,-4z M128,100l4,0 0,4 -4,0 0,-4z M0,104l4,0 0,4 -4,0 0,-4z M4,104l4,0 0,4 -4,0 0,-4z M8,104l4,0 0,4 -4,0 0,-4z M12,104l4,0 0,4 -4,0 0,-4z M16,104l4,0 0,4 -4,0 0,-4z M20,104l4,0 0,4 -4,0 0,-4z M24,104l4,0 0,4 -4,0 0,-4z M40,104l4,0 0,4 -4,0 0,-4z M48,104l4,0 0,4 -4,0 0,-4z M52,104l4,0 0,4 -4,0 0,-4z M84,104l4,0 0,4 -4,0 0,-4z M96,104l4,0 0,4 -4,0 0,-4z M104,104l4,0 0,4 -4,0 0,-4z M112,104l4,0 0,4 -4,0 0,-4z M116,104l4,0 0,4 -4,0 0,-4z M120,104l4,0 0,4 -4,0 0,-4z M124,104l4,0 0,4 -4,0 0,-4z M0,108l4,0 0,4 -4,0 0,-4z M24,108l4,0 0,4 -4,0 0,-4z M32,108l4,0 0,4 -4,0 0,-4z M36,108l4,0 0,4 -4,0 0,-4z M40,108l4,0 0,4 -4,0 0,-4z M52,108l4,0 0,4 -4,0 0,-4z M60,108l4,0 0,4 -4,0 0,-4z M80,108l4,0 0,4 -4,0 0,-4z M96,108l4,0 0,4 -4,0 0,-4z M112,108l4,0 0,4 -4,0 0,-4z M124,108l4,0 0,4 -4,0 0,-4z M128,108l4,0 0,4 -4,0 0,-4z M0,112l4,0 0,4 -4,0 0,-4z M8,112l4,0 0,4 -4,0 0,-4z M12,112l4,0 0,4 -4,0 0,-4z M16,112l4,0 0,4 -4,0 0,-4z M24,112l4,0 0,4 -4,0 0,-4z M40,112l4,0 0,4 -4,0 0,-4z M52,112l4,0 0,4 -4,0 0,-4z M60,112l4,0 0,4 -4,0 0,-4z M64,112l4,0 0,4 -4,0 0,-4z M88,112l4,0 0,4 -4,0 0,-4z M96,112l4,0 0,4 -4,0 0,-4z M100,112l4,0 0,4 -4,0 0,-4z M104,112l4,0 0,4 -4,0 0,-4z M108,112l4,0 0,4 -4,0 0,-4z M112,112l4,0 0,4 -4,0 0,-4z M116,112l4,0 0,4 -4,0 0,-4z M124,112l4,0 0,4 -4,0 0,-4z M128,112l4,0 0,4 -4,0 0,-4z M0,116l4,0 0,4 -4,0 0,-4z M8,116l4,0 0,4 -4,0 0,-4z M12,116l4,0 0,4 -4,0 0,-4z M16,116l4,0 0,4 -4,0 0,-4z M24,116l4,0 0,4 -4,0 0,-4z M32,116l4,0 0,4 -4,0 0,-4z M52,116l4,0 0,4 -4,0 0,-4z M56,116l4,0 0,4 -4,0 0,-4z M60,116l4,0 0,4 -4,0 0,-4z M68,116l4,0 0,4 -4,0 0,-4z M76,116l4,0 0,4 -4,0 0,-4z M80,116l4,0 0,4 -4,0 0,-4z M84,116l4,0 0,4 -4,0 0,-4z M92,116l4,0 0,4 -4,0 0,-4z M104,116l4,0 0,4 -4,0 0,-4z M112,116l4,0 0,4 -4,0 0,-4z M116,116l4,0 0,4 -4,0 0,-4z M124,116l4,0 0,4 -4,0 0,-4z M0,120l4,0 0,4 -4,0 0,-4z M8,120l4,0 0,4 -4,0 0,-4z M12,120l4,0 0,4 -4,0 0,-4z M16,120l4,0 0,4 -4,0 0,-4z M24,120l4,0 0,4 -4,0 0,-4z M36,120l4,0 0,4 -4,0 0,-4z M40,120l4,0 0,4 -4,0 0,-4z M44,120l4,0 0,4 -4,0 0,-4z M48,120l4,0 0,4 -4,0 0,-4z M56,120l4,0 0,4 -4,0 0,-4z M68,120l4,0 0,4 -4,0 0,-4z M96,120l4,0 0,4 -4,0 0,-4z M112,120l4,0 0,4 -4,0 0,-4z M116,120l4,0 0,4 -4,0 0,-4z M120,120l4,0 0,4 -4,0 0,-4z M128,120l4,0 0,4 -4,0 0,-4z M0,124l4,0 0,4 -4,0 0,-4z M24,124l4,0 0,4 -4,0 0,-4z M36,124l4,0 0,4 -4,0 0,-4z M44,124l4,0 0,4 -4,0 0,-4z M48,124l4,0 0,4 -4,0 0,-4z M56,124l4,0 0,4 -4,0 0,-4z M60,124l4,0 0,4 -4,0 0,-4z M64,124l4,0 0,4 -4,0 0,-4z M68,124l4,0 0,4 -4,0 0,-4z M84,124l4,0 0,4 -4,0 0,-4z M88,124l4,0 0,4 -4,0 0,-4z M96,124l4,0 0,4 -4,0 0,-4z M100,124l4,0 0,4 -4,0 0,-4z M0,128l4,0 0,4 -4,0 0,-4z M4,128l4,0 0,4 -4,0 0,-4z M8,128l4,0 0,4 -4,0 0,-4z M12,128l4,0 0,4 -4,0 0,-4z M16,128l4,0 0,4 -4,0 0,-4z M20,128l4,0 0,4 -4,0 0,-4z M24,128l4,0 0,4 -4,0 0,-4z M32,128l4,0 0,4 -4,0 0,-4z M36,128l4,0 0,4 -4,0 0,-4z M44,128l4,0 0,4 -4,0 0,-4z M48,128l4,0 0,4 -4,0 0,-4z M64,128l4,0 0,4 -4,0 0,-4z M84,128l4,0 0,4 -4,0 0,-4z M88,128l4,0 0,4 -4,0 0,-4z M96,128l4,0 0,4 -4,0 0,-4z M100,128l4,0 0,4 -4,0 0,-4z M112,128l4,0 0,4 -4,0 0,-4z M116,128l4,0 0,4 -4,0 0,-4z M124,128l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg><p>폰으로 찍으면 이 페이지가 열려요.</p></div>
+        <a class="btn" href="https://github.com/yangangit/orbit-releases/releases/latest/download/ORBIT-android.apk">Android 앱 받기</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap guide" id="android">
+    <div>
+      <h2>Android 앱 설치</h2>
+      <ol>
+        <li><span><b>Android 앱 받기</b>를 누르고, 받은 파일을 열어요.</span></li>
+        <li><span>앱 설치 권한을 물으면 지금 쓰는 브라우저만 허용하고, 설치한 뒤 다시 꺼요.</span></li>
+        <li class="first-only"><span>컴퓨터 ORBIT의 <b>설정 → 원격 연결</b>에서 <b>QR 보기</b>를 눌러요.</span></li>
+        <li class="first-only"><span>폰 앱에서 <b>QR 찍기</b>를 눌러 그 QR을 찍어요.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>설치 경고가 뜰 때</h2>
+      <p class="lead">Google Play에 올리지 않은 테스트 앱이라 Google이 아직 모르는 앱으로 볼 수 있어요.</p>
+      <ul>
+        <li>앱 검사를 권하면 검사한 뒤 설치해 주세요.</li>
+        <li>유해한 앱이라고 나오거나 차단되면 설치를 멈추고, 경고 화면을 캡처해 알려 주세요.</li>
+        <li>Play 프로텍트는 끄지 마세요. ORBIT 설치에 필요하지 않아요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>ORBIT 오픈베타</span>
+  <a href="https://github.com/yangangit/orbit-releases/releases">업데이트 내역</a>
+  <a href="https://github.com/yangangit/orbit-releases#readme">사용 안내</a>
+  <a href="https://github.com/yangangit/orbit-releases/blob/main/LICENSE.txt">사용 조건</a>
+</div></footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -26,9 +26,12 @@ curl -fsSL https://raw.githubusercontent.com/yangangit/orbit-releases/main/insta
 
 ### Windows
 
-1. [최신 버전](https://github.com/yangangit/orbit-releases/releases/latest)에서 `ORBIT-버전-win-x64.zip`을 받아 압축을 풀어요.
-2. ORBIT 폴더 안의 `설치하기.bat`을 더블클릭해요.
-3. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 눌러요.
+1. [최신 버전](https://github.com/yangangit/orbit-releases/releases/latest)에서 `ORBIT-버전-win-x64.zip`을 받아요.
+2. **압축을 먼저 풀어요.** 받은 파일을 오른쪽 클릭하고 **압축 풀기**를 눌러요. 풀지 않고 실행하면 설치되지 않아요.
+3. 풀린 ORBIT 폴더의 `설치하기.bat`을 더블클릭해요.
+4. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 눌러요.
+
+설치가 안 되면 창에 이유가 나와요. 그 화면을 캡처해 알려 주세요.
 
 ### Android 폰 (테스트 앱)
 

@@ -42,7 +42,7 @@ curl -fsSL https://raw.githubusercontent.com/yangangit/orbit-releases/main/insta
 1. 폰에서 위 링크를 눌러 `ORBIT-android.apk`를 받아요.
 2. 받은 파일을 열어 설치해요. 앱 설치 권한을 물으면 지금 쓰는 브라우저만 허용하고, 설치한 뒤 다시 꺼 주세요.
 3. 컴퓨터 ORBIT의 **설정 → 원격 연결**에서 **QR 보기**를 눌러요.
-4. 폰 앱에서 **QR 찍기**를 눌러 그 QR을 찍어요.
+4. 폰의 기본 카메라로 QR을 찍고 **ORBIT 앱에서 열기**를 눌러요.
 
 **설치할 때 경고가 뜰 수 있어요.** Google Play에 올리지 않은 테스트 앱이라 Google이 아직 모르는 앱으로 볼 수 있어요.
 
